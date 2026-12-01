@@ -83,10 +83,10 @@ AI output is never trusted: colours must be valid and readable (light background
 ```mermaid
 flowchart TB
     B["Browser: React<br/>app"] -->|"same origin"| F["api/graphql.js<br/>(Vercel<br/>function)"]
-    F --> H["server/handler.js:<br/>limits and<br/>query checks"]
-    H --> S["server/schema.js:<br/>GraphQL<br/>resolvers"]
-    S --> O["server/openMeteo.js<br/>with cache"]
-    S --> T["server/theme.js<br/>and<br/>server/ai.js"]
+    F --> H["server/<br/>handler.js:<br/>limits and<br/>query checks"]
+    H --> S["server/<br/>schema.js:<br/>GraphQL<br/>resolvers"]
+    S --> O["server/<br/>openMeteo.js<br/>with cache"]
+    S --> T["server/<br/>theme.js<br/>and<br/>server/ai.js"]
     O --> OM[("Open-Meteo")]
     T -->|optional| AI[("Gemini /<br/>OpenAI")]
 ```
