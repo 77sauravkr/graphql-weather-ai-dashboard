@@ -65,11 +65,11 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    W[Current weather] --> K{AI key set?}
+    W["Current<br/>weather"] --> K{AI key set?}
     K -->|No| R[Built-in rules]
-    K -->|Yes| C{Similar weather cached?}
-    C -->|Yes| U[Use cached theme]
-    C -->|No| A[Ask Gemini, then OpenAI]
+    K -->|Yes| C{"Similar<br/>weather<br/>cached?"}
+    C -->|Yes| U["Use cached<br/>theme"]
+    C -->|No| A["Ask Gemini,<br/>then OpenAI"]
     A -->|Valid| U
     A -->|Failed or invalid| R
     R --> P[Page theme]
@@ -82,13 +82,13 @@ AI output is never trusted: colours must be valid and readable (light background
 
 ```mermaid
 flowchart TB
-    B["Browser: React app"] -->|"same origin"| F["api/graphql.js (Vercel function)"]
-    F --> H["server/handler.js: limits and query checks"]
-    H --> S["server/schema.js: GraphQL resolvers"]
-    S --> O["server/openMeteo.js with cache"]
-    S --> T["server/theme.js and server/ai.js"]
+    B["Browser: React<br/>app"] -->|"same origin"| F["api/graphql.js<br/>(Vercel<br/>function)"]
+    F --> H["server/handler.js:<br/>limits and<br/>query checks"]
+    H --> S["server/schema.js:<br/>GraphQL<br/>resolvers"]
+    S --> O["server/openMeteo.js<br/>with cache"]
+    S --> T["server/theme.js<br/>and<br/>server/ai.js"]
     O --> OM[("Open-Meteo")]
-    T -->|optional| AI[("Gemini / OpenAI")]
+    T -->|optional| AI[("Gemini /<br/>OpenAI")]
 ```
 
 | Path | Role |
